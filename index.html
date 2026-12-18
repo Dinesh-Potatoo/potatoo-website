@@ -99,7 +99,12 @@
   .dish{background:#fff;border:1.5px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
   .dish[hidden]{display:none}
   .dish-top{height:110px;display:flex;align-items:center;justify-content:center}
-  .dish-body{padding:22px;display:flex;flex-direction:column;gap:10px}
+  a.dish{text-decoration:none;color:inherit;cursor:pointer}
+  a.dish:hover{color:inherit;border-color:#B59BDB}
+  a.dish:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+  .dish-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .dish-order{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--purple);transition:gap .2s ease}
+  .dish:hover .dish-order{gap:12px;color:var(--purple-dark)}
   .dish h3{margin:0;font-size:19px;font-weight:600;line-height:1.3}
   .dish p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
   .tag{align-self:flex-start;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
@@ -409,6 +414,8 @@
   // ---- Edit these to update the site ----
   var WHATSAPP_NUMBER = '919342530056'; // country code + number, digits only
   var DEFAULT_MESSAGE = "Hi Potatoo! I'd like to know about today's menu for my dog.";
+  // Sent when someone taps a dish. {dish} is replaced with the dish name.
+  var DISH_MESSAGE = "Hi Potatoo! I'd like to order the {dish} for my dog. Is it available today?";
 
   var DISHES = [
     { name: 'Chicken Liver Rice with Egg', desc: 'Iron-rich chicken liver with soft rice and egg.', type: 'nonveg', bg: '#D9C8F0' },
@@ -431,14 +438,18 @@
   document.querySelectorAll('.wa-link').forEach(function(a){ a.href = waUrl(a.getAttribute('data-msg')); });
 
   var bowl = '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#2E2640" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><g class="steam"><path d="M9 8c0-1.3.8-1.7.8-3"/><path d="M12 8c0-1.3.8-1.7.8-3"/><path d="M15 8c0-1.3.8-1.7.8-3"/></g></svg>';
+  var chat = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>';
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var list = document.getElementById('dishes');
   list.innerHTML = DISHES.map(function(d){
     var label = d.type === 'veg' ? 'Veg' : 'Non-veg';
-    return '<article class="dish" data-type="' + d.type + '">' +
+    var href = waUrl(DISH_MESSAGE.replace('{dish}', d.name));
+    return '<a class="dish" data-type="' + d.type + '" href="' + esc(href) + '" target="_blank" rel="noopener"' +
+      ' aria-label="Order ' + esc(d.name) + ' on WhatsApp">' +
       '<div class="dish-top" style="background:' + d.bg + '">' + bowl + '</div>' +
       '<div class="dish-body"><span class="tag ' + d.type + '">' + label + '</span>' +
-      '<h3>' + esc(d.name) + '</h3><p>' + esc(d.desc) + '</p></div></article>';
+      '<h3>' + esc(d.name) + '</h3><p>' + esc(d.desc) + '</p>' +
+      '<span class="dish-order">' + chat + 'Order this</span></div></a>';
   }).join('');
 
   var buttons = document.querySelectorAll('.filters button');
