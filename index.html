@@ -110,6 +110,8 @@
   .tag{align-self:flex-start;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
   .tag.nonveg{background:#FDE3EC;color:#8A2E5A}
   .tag.veg{background:#DDF2E7;color:#1F5C40}
+  .tag.snack{background:#FCEBB0;color:#6B4E00}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
 
   .custom{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:36px 44px;border-radius:30px;background:var(--lav-soft);border:2px dashed #B59BDB;flex-wrap:wrap}
   .custom-left{display:flex;align-items:center;gap:22px;flex:1 1 420px}
@@ -430,7 +432,8 @@
     { name: 'Egg & Carrot Scramble', desc: 'Scrambled egg cooked with grated carrot.', type: 'nonveg', bg: '#F9C9DC' },
     { name: 'Paneer & Veggie Rice', desc: 'Soft paneer with rice, carrots and beans.', type: 'veg', bg: '#CDEBDD' },
     { name: 'Ragi Porridge with Banana', desc: 'Wholesome ragi porridge with mashed banana.', type: 'veg', bg: '#FFF1DA' },
-    { name: 'Apple & Carrot Bites', desc: 'Seedless apple and carrot treats, baked at home.', type: 'veg', bg: '#FCEBB0' }
+    { name: 'Apple & Carrot Bites', desc: 'Seedless apple and carrot treats, baked at home.', type: 'veg', bg: '#FCEBB0' },
+    { name: 'Sweet Potato Cutlet', desc: 'A tasty sweet potato cutlet, perfect as a snack between meals.', type: 'veg', snack: true, bg: '#FFF1DA' }
   ];
   // ----------------------------------------
 
@@ -447,7 +450,8 @@
     return '<a class="dish" data-type="' + d.type + '" href="' + esc(href) + '" target="_blank" rel="noopener"' +
       ' aria-label="Order ' + esc(d.name) + ' on WhatsApp">' +
       '<div class="dish-top" style="background:' + d.bg + '">' + bowl + '</div>' +
-      '<div class="dish-body"><span class="tag ' + d.type + '">' + label + '</span>' +
+      '<div class="dish-body"><div class="tags"><span class="tag ' + d.type + '">' + label + '</span>' +
+      (d.snack ? '<span class="tag snack">Snack</span>' : '') + '</div>' +
       '<h3>' + esc(d.name) + '</h3><p>' + esc(d.desc) + '</p>' +
       '<span class="dish-order">' + chat + 'Order this</span></div></a>';
   }).join('');
